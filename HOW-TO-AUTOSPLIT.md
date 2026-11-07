@@ -51,7 +51,7 @@ Everything else is in the **right-click menu** on the timer.
 
 ## 1. Make your splits
 
-1. Right-click the timer → **＋ New game or category…**
+1. Right-click the timer → **Games → ＋ New game or category…**
 2. **Game:** pick it from the dropdown, or choose **＋ Add new game…** and type its name.
    **Category:** e.g. `Any%`. Add one row per segment (**Add**, **Insert above**, **Move up/down**).
    Leave the time columns empty; they fill in as you run.
@@ -74,14 +74,14 @@ ScreenSplit shows the icon of the game process it found, and switches if that pr
 the game is closed it keeps showing the last one it saw. Until the game has run once, the header shows
 an `icon.png` from the game's folder (shared autosplitters bring one), or else the game's initials.
 
-Switch between games and categories from the **GAMES** list at the top of the right-click menu.
+Switch between games and categories from the **Games** list in the right-click menu.
 ScreenSplit reopens the last one on the next launch. Renaming the game or category in *Edit splits*
 moves the file for you. The library location can be changed in *Settings*.
 
-**Coming from LiveSplit?** Right-click → **Import from LiveSplit (.lss)…** brings over your segments,
+**Coming from LiveSplit?** Right-click → **Splits → Import from LiveSplit (.lss)…** brings over your segments,
 PB, best segments, attempt count and attempt history, straight into the library.
 
-**Going the other way** (LiveSplit, or uploading to splits.io): right-click → **Export to LiveSplit
+**Going the other way** (LiveSplit, or uploading to splits.io): right-click → **Splits → Export to LiveSplit
 (.lss)…** writes the same things back out, including every attempt's segment times.
 
 **Someone already made an autosplitter for your game?** Double-click their `.screensplit` file (or
@@ -273,7 +273,7 @@ Every split a fail-safe ignores shows up in the event read-out with the reason.
    the shape check will see the screen as different whenever it shows.
 2. Under **3. Load removal**, click **+ Add a load screen** for each one and pick its condition.
    Click **✕** to remove one.
-3. On the timer, right-click → **Compare against → Game Time** if your category uses load-removed
+3. On the timer, right-click → **Timing → Game Time** if your category uses load-removed
    time.
 
 Game time pauses for exactly as long as any of these conditions is true. When one load screen
@@ -318,7 +318,7 @@ something split wrong.
    - **Yellow with a message**: a condition has a problem, e.g. a missing reference image or OCR
      not available.
 3. If a split ever fires early during a real run, press **Undo** and keep going, then fix that
-   condition afterwards (right-click → **Edit profile…**).
+   condition afterwards (right-click → **Autosplitter → Edit profile…**).
 
 <p align="center"><img src="images/timer.png" width="300" alt="The timer mid-run: splits with deltas, a gold in yellow, the game time in green because the run is ahead, six info tiles including the world record, and a green status pill reading Celeste · 60 fps"><br>
 <sub>Mid-run and ahead of the PB. The green pill at the bottom means the autosplitter sees the game.</sub></p>
@@ -338,14 +338,14 @@ rules in a small panel under the timer.
 
 <p align="center"><img src="images/settings-layout.png" width="480" alt="Settings, Layout section: switches for the info tiles, how many splits are shown, the final split at the bottom, the rules panel and the run summary"></p>
 
-**World record and rules from speedrun.com.** Right-click → **Link category…** (or the
+**World record and rules from speedrun.com.** Right-click → **speedrun.com → Link category…** (or the
 **speedrun.com and rules** box in *Edit splits*): search the game, pick the category and its
 subcategories (e.g. *All Dungeons → Solo, ShB*). ScreenSplit then:
 - fetches the **world record** (time and runner) and keeps it up to date, also offline from its cache.
   Compare against **World record** to see your pace against it: speedrun.com doesn't publish split
   times, so the record's time is spread over your segments the way your golds are (the final split
   is the record exactly). Add the **World record** info tile to see it under the timer.
-- fills in the category's **rules**, which you can edit. Right-click → **Rules…** opens them in a
+- fills in the category's **rules**, which you can edit. Right-click → **Splits → Rules…** opens them in a
   window you can keep next to the game, *Settings → Layout* can show them under the timer, and the
   OBS overlay has a Rules box that scrolls through them.
 
@@ -359,7 +359,7 @@ the most. Click it to open that run in the **Analysis** (turn it off in *Setting
 
 <p align="center"><img src="images/run-summary.png" width="300" alt="Run summary under the timer: Reset in Mirror Temple, +0.3 vs PB, a gold in Forsaken City, best and worst segments"></p>
 
-**Analysis** (right-click → **Analysis…**) looks at your whole history: attempts, finished runs,
+**Analysis** (right-click → **Splits → Analysis…**) looks at your whole history: attempts, finished runs,
 playtime, and for every segment its PB, gold, average, median, consistency (±), how much your PB
 loses to the gold and how often runs are reset there. Pick a segment to see a chart of every time
 you ran it; the **Runs** tab charts your finished runs with your PB over time and breaks down any
