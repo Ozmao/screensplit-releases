@@ -74,9 +74,11 @@ ScreenSplit shows the icon of the game process it found, and switches if that pr
 the game is closed it keeps showing the last one it saw. Until the game has run once, the header shows
 an `icon.png` from the game's folder (shared autosplitters bring one), or else the game's initials.
 
-Switch between games and categories from the **Games** list in the right-click menu.
+In the right-click menu, **Games** has a folder for each game with its categories inside, and **Last 5** has the last five you opened. One click switches.
 ScreenSplit reopens the last one on the next launch. Renaming the game or category in *Edit splits*
 moves the file for you. The library location can be changed in *Settings*.
+
+**Just want a timer?** Right-click → **Games → No splits (timer only)** hides the splits, header, info tiles and status, and the window shrinks to the timer. The start/split key starts it and then stops it, undo starts it again, reset clears it, and nothing is recorded. ScreenSplit opens this way until you turn it off the same way or pick a game.
 
 **Coming from LiveSplit?** Right-click → **Splits → Import from LiveSplit (.lss)…** brings over your segments,
 PB, best segments, attempt count and attempt history, straight into the library.
