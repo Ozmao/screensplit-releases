@@ -138,10 +138,28 @@ Write yourself a small table:
 | 1–7 | Chapter done | "CHAPTER COMPLETE" text | Text |
 | 8 | Final boss | Credits text | Text |
 | reset | Back at title | Title logo appears | Image |
-| loads | Loading | Black screen | Image |
+| loads | Loading | Black screen | Black screen |
+| loads | Door opening | Picture freezes | Frozen picture |
 
 One condition can serve several triggers. In this example the title logo does both start
 (disappears) and reset (appears).
+
+### Not sure what to look for? Split by hand first
+
+Leave the autosplitter on and do a run with your split key wherever no trigger is set up yet. Each
+time you start or split by hand like that, ScreenSplit keeps **the last 2 seconds of the game**
+(about 16 pictures, plus half a second after) in the profile's `shots` folder. It keeps one set per
+split and replaces it on the next run. Turn it off under right-click → **Autosplitter →
+Screenshots of manual splits**.
+
+Then open the editor: the **📷 Split pictures** list next to the preview (beside **Freeze** on
+Windows, above the preview on Linux) shows every set, e.g. *Split 3 · Forest · 21:14*. Pick one and
+the preview shows those pictures instead of the live game. Move the slider to the moment that
+should have split (*0.4 s before*, *at the split*…), drag a region and capture a reference, exactly
+as on the live game. **● Back to live** returns to the game (on Linux it's the first entry of the
+list).
+
+This needs a profile that knows the game's window, so the autosplitter can watch it.
 
 ## 5. Add the conditions
 
@@ -210,6 +228,23 @@ so it never holds up image conditions. Text splits are stamped with the frame th
 from, so they land within ~¼ s; image splits land on the exact frame. Use images for anything
 timing-critical, and text where the wording matters.
 
+### Black screen and frozen picture (no picture needed)
+
+Most load screens are either one plain colour or a picture that stops moving. Two condition types
+check for that without a reference image:
+
+- **+ Black screen**: true while the region is one colour. It starts on the whole screen in black,
+  which fits most load screens as is. For a white or coloured one, show it in the preview and
+  click **Pick from preview**. **Tolerance** is how far each colour channel may be off (16 by
+  default); the **threshold** is the share of the region that must be that colour (0.98).
+- **+ Frozen picture**: true once the region has not changed for **Still for** milliseconds (500 by
+  default). Good for loads that freeze the last frame, or doors and elevators that hold one
+  picture. Pause menus and still cutscenes freeze too, so pick a region that always moves during
+  play rather than the whole screen when you can.
+
+The live line under each one says what it sees, e.g. *99.7 % of the region is #000000: true* or
+*100.0 % unchanged · not moving for 0.3 s of 0.5 s*.
+
 ### Useful extras
 
 - **Invert (true when NOT matching)** flips a condition, e.g. "HUD is not visible".
@@ -268,13 +303,25 @@ Every split a fail-safe ignores shows up in the event read-out with the reason.
 
 ## 7. Load removal (optional)
 
-1. Make a condition for each kind of load screen: a **black screen** image (capture the full or
-   near-full window while it's black, threshold ~0.97), the game's **Loading** text, a door or
-   elevator transition, and so on. Capture each one while it shows what it always shows. If a
-   spinner or a "Loading" label only shows some of the time, erase it from the PNG (§5, step 6), or
-   the shape check will see the screen as different whenever it shows.
-2. Under **3. Load removal**, click **+ Add a load screen** for each one and pick its condition.
-   Click **✕** to remove one.
+Most games have **more than one kind of load screen**: a black screen between levels, a
+"Loading" label after a death, a door that holds the picture. Add each one; there is no limit.
+
+**Let ScreenSplit find them.** Under **3. Load removal**, click **🔍 Find load screens** and play
+through a few loads: a level change, a door, a respawn. The list below fills with what looked like
+a load screen: black or one-colour screens and frozen pictures, each with a small picture, how
+often it showed and for how long. Click **Add** on the real ones; each becomes a condition and a
+load screen in one go. Seen often and for a while is a good sign; seen once may be a pause or a
+cutscene. On Windows the scan also reads the screen now and then and lists **"Loading"**-type
+texts.
+
+**Or set them up by hand:**
+
+1. Make a condition for each kind of load screen: a **Black screen** check (§5), the game's
+   **Loading** text, a **Frozen picture** for a door or elevator, or an image of a load screen that
+   always looks the same. If a spinner or a "Loading" label only shows some of the time, erase it
+   from the PNG (§5, step 6), or the shape check will see the screen as different whenever it shows.
+2. Under **3. Load removal**, click **+ Add a load screen** and pick its condition, then
+   **+ Add another load screen** for the next one. Click **✕** to remove one.
 3. On the timer, right-click → **Timing → Game Time** if your category uses load-removed
    time.
 
