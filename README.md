@@ -23,17 +23,17 @@ Download `ScreenSplit.exe`.
 - The exe isn't code-signed yet, so Windows SmartScreen may warn the first time. Click **More info → Run anyway**.
 - Settings are kept in `%APPDATA%\ScreenSplit`, and your games and splits in `Documents\ScreenSplit`.
 
-### Linux (new: first release)
+### Linux (new)
 
 Pick the package for your distro. Splits, autosplitters and `.screensplit` files are the same as on Windows.
 
 - **Debian / Ubuntu:** download the `.deb`, then run `sudo apt install ./ScreenSplit_*_amd64.deb`.
 - **Fedora:** download the `.rpm`, then run `sudo dnf install ./ScreenSplit-*.x86_64.rpm`.
 - **Anything else (Arch, CachyOS…):** download the `.AppImage`, make it executable (`chmod +x`) and run it. For text conditions, also install Tesseract's English data (`sudo pacman -S tesseract-data-eng` on Arch). It needs glibc 2.39 or newer.
-- It doesn't update itself yet. To update, install the new package over the old one.
+- **It updates itself** from version 0.9.1 on, like the Windows version. The AppImage replaces itself; the `.deb` and `.rpm` ask for your password once, through the system dialog, to install the new package. If you have 0.9.0, install the latest package over it once.
 - On Wayland, apps can't grab keys, so bind your split key in your compositor to `screensplit ctl startorsplit`. The other commands are `reset`, `undo`, `skip` and `togglepause`. With the AppImage, use its path instead of `screensplit`. Controller buttons work anywhere.
 - For a game that only runs on Wayland, pick the whole monitor as the capture and play fullscreen or borderless.
-- This first Linux build is tested automatically but hasn't been tried on many real setups yet. Please [report](https://github.com/Ozmao/screensplit-releases/issues) anything that doesn't work.
+- The Linux version is tested automatically but hasn't been tried on many real setups yet. Please [report](https://github.com/Ozmao/screensplit-releases/issues) anything that doesn't work.
 
 ## What it does
 
