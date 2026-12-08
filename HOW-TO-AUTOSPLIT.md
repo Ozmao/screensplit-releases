@@ -330,6 +330,28 @@ Game time pauses for exactly as long as any of these conditions is true. When on
 fades into another (black, then "Loading"), that counts as one pause, not two. The timer shows the
 other time in a pill under the method label, plus a **LOADING** pill while it's paused.
 
+### Counters: deaths, hits and damage (optional)
+
+ScreenSplit can count what the screen shows during a run, so you don't have to press a key for
+every death. Each count goes to the split you're in.
+
+1. Make a condition for what to count: an **Image** of the "You died" screen or a hit flash, or a
+   **Text** check over the place the game shows a damage number (§5).
+2. Under **Counters — deaths, hits, damage**, click **+ Add a counter**, give it a name (Deaths,
+   Hits, Damage) and pick the condition. **+ or another condition** adds more reasons to count.
+3. Choose **adds one** to count each time the condition appears, or **adds the number read** for a
+   text check over a damage number: `1,240` adds 1240.
+4. **gap** (default 1000 ms) keeps one death screen, or one damage number read twice,
+   from counting twice. Raise it if the game shows the same thing for a long time.
+
+Counts only happen while the timer runs, not while it's paused or after the run ends. Each count
+shows in the event read-out (`+1 Deaths ← “You died” appeared`), so a test run (§8) shows you
+right away whether it counts what it should.
+
+On the timer, each split shows its counts (`D2 H5`) and a line under the timer shows the run's
+totals against your PB's, red when you're above it. Upcoming splits show the PB's counts, dimmed.
+Missed one, or counted one too many? Right-click the timer → **+1 Deaths** or **Undo last count**.
+
 ## 8. Test it without doing a real run
 
 Under **4. Test run** in the editor, click **Start test run** and play through the game. A practice
