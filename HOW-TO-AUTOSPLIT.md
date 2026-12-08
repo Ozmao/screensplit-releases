@@ -293,11 +293,12 @@ Under **5. Fail-safes** in the editor. The defaults are on for every profile:
 | Setting | Default | What it stops |
 |---|---|---|
 | **Must be gone before it can fire again** | 1000 ms | A check that blinks off for a moment (an OCR misread, a flicker, a fade) and comes back counting as a second appearance |
-| **Same check can't split again within** | 3000 ms | The check that just split firing again right away |
+| **Same trigger can't split again within** | 10 s | The split trigger that just fired firing again right away: the same screen coming back, or a look-alike screen right after it matched by another of the trigger's checks (a results screen with two pages). Profiles saved by older versions keep their 3 s: raise it to 10. Lower it only if a segment can be shorter |
 | **Shortest possible segment** | 0 s (off) | Any automatic split this early into a segment. Set it a bit below your fastest segment |
 | **Pause after any start/split/reset** | 1000 ms | Anything firing right after an action |
 
-Every split a fail-safe ignores shows up in the event read-out with the reason.
+Every split a fail-safe ignores shows up in the event read-out with the reason (Windows).
+
 - **Start with an empty reset trigger** until everything else works. An over-eager reset is the
   most annoying mistake. Undo can't bring back a reset run.
 
@@ -342,7 +343,7 @@ timer runs your triggers against the live game and logs every action with the re
 Your real splits aren't touched. Changes to triggers apply to the test immediately, so you can fix a
 trigger and keep playing. The log also shows every change the autosplitter sees on the checks it
 is watching (`·  "time SE" appeared · reads "Time Elapsed 12:03"`) and every split a fail-safe
-ignored (`⛔ ignored split ← "time SE": same check split 1.2 s ago`).
+ignored (`⛔ ignored split ← "time SE": same trigger split 1.2 s ago`).
 
 <p align="center"><img src="images/editor-test.png" width="760" alt="A test run in progress: segment 3 of 5, waiting for Level complete to appear, with a log of the start, two splits and the load-removal pauses"><br>
 <sub>A test run two levels in: it started when the logo went away, split on each banner and paused for the loading screens.</sub></p>
