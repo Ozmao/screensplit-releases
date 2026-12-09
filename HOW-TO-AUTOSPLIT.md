@@ -245,6 +245,21 @@ check for that without a reference image:
 The live line under each one says what it sees, e.g. *99.7 % of the region is #000000: true* or
 *100.0 % unchanged · not moving for 0.3 s of 0.5 s*.
 
+### Colour change (hit flashes and health bars)
+
+**+ Colour change (hit flash, health bar)** is true for a moment each time the region's average
+colour suddenly jumps. It is made for counters (below):
+
+- A **hit flash**: leave it on **a sudden move toward this colour** with #FF0000 (red). The
+  whole screen works; an edge works better if the game only tints the edges.
+- A **health bar**: drag the region onto the bar, **Pick from preview** while the bar is full and
+  choose **a sudden move away from it**. Each chunk the bar loses counts once.
+
+**Amount** is how big the jump must be (24 by default). The live line shows the biggest jump of
+the last 5 seconds, e.g. *biggest sudden move toward #FF0000 in the last 5 s: 61 · counts from 24*:
+take a hit, read the number and set the amount a little below it. Fades and a bar filling back up
+are slow, so they never count.
+
 ### Useful extras
 
 - **Invert (true when NOT matching)** flips a condition, e.g. "HUD is not visible".
@@ -335,8 +350,20 @@ other time in a pill under the method label, plus a **LOADING** pill while it's 
 ScreenSplit can count what the screen shows during a run, so you don't have to press a key for
 every death. Each count goes to the split you're in.
 
-1. Make a condition for what to count: an **Image** of the "You died" screen or a hit flash, or a
-   **Text** check over the place the game shows a damage number (§5).
+The quick way, with nothing to set up by hand:
+
+- **+ Deaths (automatic)** adds a **Deaths** counter that goes up whenever "You died", "Game over",
+  "Wasted", "Mission failed" and the like show anywhere on screen (it needs OCR).
+- **🔍 Find deaths & hits** watches the preview while you play. Take a few hits and die once or
+  twice: red hit flashes and health bars losing a chunk show up in a list with a picture and how
+  often each was seen (on Windows also death screens and damage numbers it can read). Click
+  **Add** on the right ones: each becomes a condition and goes into the counter named on it
+  (**Hits**, **Deaths** or **Damage**), made if you don't have it yet.
+
+Or set one up yourself:
+
+1. Make a condition for what to count: an **Image** of the "You died" screen, a **Colour change**
+   for a hit flash or a health bar, or a **Text** check over the place the game shows a damage number (§5).
 2. Under **Counters — deaths, hits, damage**, click **+ Add a counter**, give it a name (Deaths,
    Hits, Damage) and pick the condition. **+ or another condition** adds more reasons to count.
 3. Choose **adds one** to count each time the condition appears, or **adds the number read** for a
