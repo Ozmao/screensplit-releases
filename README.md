@@ -51,7 +51,7 @@ Pick the package for your distro. Splits, autosplitters and `.screensplit` files
 - **speedrun.com:** compare against the world record and see the category's rules next to the game.
 - **Works with LiveSplit:** import your `.lss` splits, or export back to `.lss`.
 - **Hotkeys on keyboard or controller:** Xbox, PlayStation, Switch Pro and most others work while the game has focus.
-- **Sounds:** your own sound files for the start, gold, ahead and behind splits, and the finish.
+- **Sounds:** optional sound files for the start, gold, ahead and behind splits, the finish and a new PB.
 - **Just a timer when you want one:** turn splits off and it's a small window with only the clock.
 - **Stream-ready:** the oz-ui themes, plus a chroma-key mode for OBS. Set the text size, colour and a solid outline so the timer stays readable even under a strong chroma key.
 
