@@ -33,7 +33,8 @@ Pick the package for your distro. Splits, autosplitters and `.screensplit` files
 - **It updates itself** from version 0.9.1 on, like the Windows version. The AppImage replaces itself; the `.deb` and `.rpm` ask for your password once, through the system dialog, to install the new package. If you have 0.9.0, install the latest package over it once.
 - On Wayland, apps can't grab keys, so bind your split key in your compositor to `screensplit ctl startorsplit`. The other commands are `reset`, `undo`, `skip` and `togglepause`. With the AppImage, use its path instead of `screensplit`. Controller buttons work anywhere.
 - For a game that only runs on Wayland, pick the whole monitor as the capture and play fullscreen or borderless.
-- The Linux version is tested automatically but hasn't been tried on many real setups yet. Please [report](https://github.com/Ozmao/screensplit-releases/issues) anything that doesn't work.
+- The newest Linux packages are in [0.9.6](https://github.com/Ozmao/screensplit-releases/releases/tag/v0.9.6); later releases are Windows only for now.
+- The Linux version hasn't been tried on many real setups yet. Please [report](https://github.com/Ozmao/screensplit-releases/issues) anything that doesn't work.
 
 ## What it does
 
@@ -52,6 +53,7 @@ Pick the package for your distro. Splits, autosplitters and `.screensplit` files
 - **Works with LiveSplit:** import your `.lss` splits, or export back to `.lss`.
 - **Hotkeys on keyboard or controller:** Xbox, PlayStation, Switch Pro and most others work while the game has focus.
 - **Sounds:** optional sound files for the start, gold, ahead and behind splits, the finish and a new PB.
+- **Make it yours:** nine timer window styles (cards, glass, minimal, compact, classic, neon, retro, outline and focus), show or hide each part of the window, and put your own picture behind it.
 - **Just a timer when you want one:** turn splits off and it's a small window with only the clock.
 - **Stream-ready:** the oz-ui themes, plus a chroma-key mode for OBS. Set the text size, colour and a solid outline so the timer stays readable even under a strong chroma key.
 
